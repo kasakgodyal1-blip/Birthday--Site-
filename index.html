@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday 🐼💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #000, #1a1a2e, #16213e);
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff69b4;
+            animation: float 6s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        .title {
+            font-size: 2.5em;
+            text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493;
+            margin-bottom: 2em;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493; }
+            to { text-shadow: 0 0 30px #ff69b4, 0 0 60px #ff1493, 0 0 80px #ff1493; }
+        }
+        .panda {
+            font-size: 8em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+            z-index: 10;
+            position: relative;
+        }
+        .panda:hover {
+            transform: scale(1.1);
+            text-shadow: 0 0 30px #fff;
+        }
+        .panda:active {
+            transform: scale(0.95);
+        }
+        .reaction {
+            font-size: 1.5em;
+            color: #ff69b4;
+            margin-top: 1em;
+            opacity: 0;
+            animation: pop 0.5s ease forwards;
+        }
+        @keyframes pop {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .counter {
+            font-size: 1.2em;
+            margin-top: 1em;
+            color: #fff;
+        }
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .popup-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 2em;
+            border-radius: 20px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            border: 2px solid #ff69b4;
+            box-shadow: 0 0 50px #ff69b4;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .message {
+            font-size: 1.1em;
+            line-height: 1.6;
+            white-space: pre-line;
+            color: #fff;
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .close-btn:hover {
+            background: #ff1493;
+            transform: scale(1.1);
+        }
+        @media (max-width: 480px) {
+            .title { font-size: 2em; }
+            .panda { font-size: 6em; }
+            .message { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <h1 class="title">Only 2 Days Left 🎂✨</h1>
+    
+    <div class="panda" id="panda">🐼💖</div>
+    
+    <div class="counter" id="counter">Tap panda 10 times! (0/10)</div>
+    <div class="reaction" id="reaction"></div>
+    
+    <div class="popup" id="popup">
+        <div class="popup-card">
+            <button class="close-btn" onclick="closePopup()">✕</button>
+            <div class="message" id="message"></div>
+        </div>
+    </div>
+
+    <script>
+        const fullMessage = `Hello Little Angel 👼💌
+
+Only 2 days left, my Soan Papdi 😋🎂✨
+
+Hmm… so you know what? 🥺💭
+I actually tried making a cute little birthday website for you 😭💖
+
+Like a proper one…
+with cute messages, aesthetic vibes, sweet little details, countdowns, and everything 🤍✨
+
+While making it, I was literally smiling to myself thinking,
+‘hehe my Soan Papdi is going to see this’ 🫶💫
+
+And for some time I genuinely thought I could do it 😭✨
+like yes, today I'm officially becoming a website developer for my favorite person 🤭💖
+
+But then… reality attacked 💔🤣
+
+The code started looking at me like
+‘beta tumse na ho payega' 😭✨
+
+One thing got fixed and another thing broke 🫠💫
+buttons disappeared, text moved randomly,
+and at one point I think even the website gave up on me 🤧💔
+
+And there I was…
+staring at the screen like an emotional engineer 😭💖
+
+But even after all that,
+I kept trying 🥺✨
+
+Because when it's about you…
+I genuinely want to make beautiful things 💌🤍
+
+I wanted your birthday surprise to feel special,
+something that could make you smile even a little 🫶💫
+
+And honestly… when I couldn't make it properly,
+I felt a little sad 😞💭
+
+Not because of the website itself…
+but because I really wanted to create something nice for YOU 🥺💖
+
+But then I realized something important 🤍✨
+
+Maybe the website didn't turn out perfect…
+but the effort, the excitement, the feelings behind it were real 💫💞
+
+Every little thing I tried to add there…
+every cute idea, every line, every tiny detail…
+all of it was filled with thoughts about you 🫶💖
+
+And maybe that matters more than perfection 🌸✨
+
+Because not everyone makes their brain suffer through coding just for one person 😭💻💔
+
+So yes… even if the website failed 🤧✨
+my feelings for my Soan Papdi definitely didn't 🥺💖
+
+And now…
+ONLY 2 DAYS LEFT 😭🎂💫
+
+I genuinely cannot believe your birthday is this close now 🤍✨
+like how did time move this fast?? 🫠💭
+
+At this point my excitement has officially crossed all limits 🥺💞
+
+So please get ready 😌✨
+because your countdown girl is becoming more emotional, more excited, and slightly more crazy day by day 🤭💖`;
+
+        let tapCount = 0;
+        const reactions = ["hehe 🐼", "again again 💖", "almost there ✨", "so close! 🥰", "yay! 🎉"];
+        
+        // Floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+        setInterval(createHeart, 500);
+
+        // Panda tap game
+        document.getElementById('panda').addEventListener('click', () => {
+            tapCount++;
+            const counter = document.getElementById('counter');
+            const reaction = document.getElementById('reaction');
+            
+            counter.textContent = `Tap panda 10 times! (${tapCount}/10)`;
+            
+            if (tapCount < 10) {
+                const msg = reactions[Math.floor(tapCount / 2) % reactions.length];
+                reaction.textContent = msg;
+                reaction.style.opacity = '0';
+                setTimeout(() => {
+                    reaction.style.opacity = '1';
+                }, 10);
+                setTimeout(() => {
+                    reaction.style.opacity = '0';
+                }, 1500);
+            } else {
+                showPopup();
+            }
+        });
+
+        // Typing effect
+        function typeMessage(text, element, speed = 50) {
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        function showPopup() {
+            const popup = document.getElementById('popup');
+            const messageEl = document.getElementById('message');
+            popup.style.display = 'flex';
+            messageEl.textContent = '';
+            typeMessage(fullMessage, messageEl, 30);
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
